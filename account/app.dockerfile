@@ -1,4 +1,4 @@
-FROM golang:1.24-alpine3.11 as build
+FROM golang:1.13-alpine3.11 AS build
 RUN apk --no-cache add gcc g++ make ca-certificates
 WORKDIR /go/src/github.com/trungnouden1108/go-gRPC-microservice
 COPY go.mod go.sum ./

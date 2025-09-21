@@ -1,6 +1,12 @@
 package main
 
-import "github.com/99designs/gqlgen/graphql"
+import (
+	"github.com/99designs/gqlgen/graphql"
+	"github.com/trungnouden1108/go-gRPC-microservice/account"
+	"github.com/trungnouden1108/go-gRPC-microservice/catalog"
+	"github.com/trungnouden1108/go-gRPC-microservice/order"
+
+)
 
 type Server struct {
 	accountClient *account.Client
@@ -47,7 +53,7 @@ func (s *Server) Query() QueryResolver {
 	}
 }
 
-func (s *Server) Account() AccoutnResolver {
+func (s *Server) Account() AccountResolver {
 	return &accountResolver{
 		server: s,
 	}
